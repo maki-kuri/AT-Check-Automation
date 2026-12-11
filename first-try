@@ -6,7 +6,7 @@ except ValueError:
 else:
   for s in all_scores:
     if s > 100:
-      print("The nubmer shouldn't be more than 100")
+      print("The number shouldn't be more than 100")
       break
     else:
       highest = max(all_scores)
