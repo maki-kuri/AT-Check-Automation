@@ -1,13 +1,21 @@
-raw_scores = input("Score? ").split(",")
-all_scores = [int(s.strip()) for s in raw_scores]
-highest = max(all_scores)
-A = highest * 75 / 100
-B = highest * 50 / 100
-for s in all_scores:
-  percent = round((s * 100 / highest), 2)
-  if s >= A: 
-    print("A - ", percent)
-  elif s >= B:
-    print("B - ", percent)
-  else:
-    print("C - ", percent)
+try:
+  raw_scores = input("Score? ").split(",")
+  all_scores = [int(s.strip()) for s in raw_scores]
+except ValueError:
+  print("Please enter valid numbers")
+else:
+  for s in all_scores:
+    if s > 100:
+      print("The nubmer shouldn't be more than 100")
+      break
+    else:
+      highest = max(all_scores)
+      A = highest * 75 / 100
+      B = highest * 50 / 100
+      percent = round((s * 100 / highest), 1)
+      if s >= A:
+        print("A - ", percent)
+      elif s >= B:
+        print("B - ", percent)
+      else:
+        print("C - ", percent)
